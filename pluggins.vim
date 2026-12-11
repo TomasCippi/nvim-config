@@ -25,4 +25,11 @@ Plug 'norcalli/nvim-colorizer.lua'
 Plug 'https://github.com/wolandark/vim-live-server.git'
 Plug 'SirVer/ultisnips'
 Plug 'tiagofumo/vim-nerdtree-syntax-highlight'
+" Lineas de indentado (guias + bloque actual)
+Plug 'saghen/blink.indent'
+" Git: muestra lineas agregadas/modificadas/borradas
+Plug 'lewis6991/gitsigns.nvim'
+" Bases de datos (abrir .db / .sqlite y ver las tablas)
+Plug 'tpope/vim-dadbod'
+Plug 'kristijanhusak/vim-dadbod-ui'
 call plug#end()

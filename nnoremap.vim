@@ -8,9 +8,15 @@ nnoremap <C-Down> :TmuxNavigateDown<cr>
 nnoremap <C-Up> :TmuxNavigateUp<cr>
 nnoremap <space>a :NERDTreeToggle<CR>
 
-" Para cambiar opcion de autocompletado con TAB
-inoremap <expr> <Tab> pumvisible() ? "\<C-n>" : "\<Tab>"
-" Para confirmar con enter
-inoremap <silent><expr> <cr>
-      \ coc#pum#visible() ? coc#pum#confirm():
-      \ "\<CR>"
+" Tab / Shift-Tab: moverse por las opciones del autocompletado
+inoremap <silent><expr> <Tab>
+      \ coc#pum#visible() ? coc#pum#next(1) :
+      \ coc#expandableOrJumpable() ? "\<C-r>=coc#rpc#request('doKeymap', ['snippets-expand-jump',''])\<CR>" :
+      \ "\<Tab>"
+inoremap <silent><expr> <S-Tab> coc#pum#visible() ? coc#pum#prev(1) : "\<C-h>"
+" Enter: confirmar la opcion seleccionada (si no hay menu, Enter normal)
+inoremap <silent><expr> <CR>
+      \ coc#pum#visible() ? coc#pum#confirm() :
+      \ "\<C-g>u\<CR>\<C-r>=coc#on_enter()\<CR>"
+" Ctrl-Espacio: forzar que aparezca el autocompletado
+inoremap <silent><expr> <C-Space> coc#refresh()

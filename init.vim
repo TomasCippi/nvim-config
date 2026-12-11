@@ -16,6 +16,7 @@ set smartindent
 set autoindent
 
 autocmd FileType html command! -buffer OpenInBrowser silent !xdg-open %:p
+autocmd BufRead,BufNewFile *.astro setfiletype astro
 
 " Rutas de los otros archivos
 source ~/.config/nvim/nnoremap.vim

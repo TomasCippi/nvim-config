@@ -1,8 +1,58 @@
 {
   "emmet.includeLanguages": {
     "javascript": "javascriptreact",
-    "typescript": "typescriptreact"
+    "typescript": "typescriptreact",
+    "astro": "html"
   },
   "javascript.autoClosingTags": true,
-  "typescript.autoClosingTags": true
+  "typescript.autoClosingTags": true,
+  "suggest.noselect": false,
+  "suggest.enablePreselect": true,
+  "suggest.snippetIndicator": " ",
+  "snippets.ultisnips.enable": true,
+  "snippets.ultisnips.directories": [
+    "Snippets",
+    "UltiSnips"
+  ],
+  "rust-analyzer.server.path": "rust-analyzer",
+  "rust-analyzer.check.command": "clippy",
+  "python.analysis.typeCheckingMode": "basic",
+  "prettier.onlyUseLocalVersion": false,
+  "coc.preferences.formatOnSave": false,
+  "[javascript]": {
+    "coc.preferences.formatOnSave": true
+  },
+  "[typescript]": {
+    "coc.preferences.formatOnSave": true
+  },
+  "[javascriptreact]": {
+    "coc.preferences.formatOnSave": true
+  },
+  "[typescriptreact]": {
+    "coc.preferences.formatOnSave": true
+  },
+  "[css]": {
+    "coc.preferences.formatOnSave": true
+  },
+  "[scss]": {
+    "coc.preferences.formatOnSave": true
+  },
+  "[html]": {
+    "coc.preferences.formatOnSave": true
+  },
+  "[json]": {
+    "coc.preferences.formatOnSave": true
+  },
+  "[astro]": {
+    "coc.preferences.formatOnSave": true
+  },
+  "[markdown]": {
+    "coc.preferences.formatOnSave": true
+  },
+  "[yaml]": {
+    "coc.preferences.formatOnSave": true
+  },
+  "[rust]": {
+    "coc.preferences.formatOnSave": true
+  }
 }
