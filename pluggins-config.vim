@@ -3,21 +3,8 @@ let g:lightline = {
       \ 'colorscheme': 'onedark',
       \ }
 
-" Iconos de nerdtree personalizados
-let g:WebDevIconsUnicodeDecorateFileNodesExtensionSymbols = {
-      \ 'html': '󰌝',
-      \ 'css': '󰌜',
-      \ 'md': '󰋼',
-      \ 'cs': '󰙱#',
-      \ 'cc' : '󰙱++',
-      \ 'c' : '󰙱',
-      \ 'js': '',
-      \ 'svg': '󰜡',
-      \ 'png': '󰈟',
-      \ 'jpg': '󰈟',
-      \ }
-
-let g:NERDTreeShowHidden = 1
+" Explorador de archivos estilo VS Code (config en lua/arbol.lua)
+lua require("arbol")
 
 let g:UltiSnipsEditSplit="vertical"
 let g:UltiSnipsSnippetDirectories=["Snippets"]
@@ -49,11 +36,9 @@ command! InstallCocAll call InstallCocLanguages()
 " ---------------------------------------------------------------
 " Autocompletado (coc): extensiones que se instalan solas al abrir nvim
 " ---------------------------------------------------------------
-let g:coc_global_extensions = [
-      \ 'coc-rust-analyzer', '@yaegassy/coc-astro', 'coc-css', 'coc-html',
-      \ 'coc-pyright', 'coc-tsserver', 'coc-json', 'coc-emmet',
-      \ 'coc-snippets', 'coc-prettier', 'coc-toml', 'coc-yaml', 'coc-sh'
-      \ ]
+" La lista esta en coc-extensions.txt (la usan tambien los instaladores)
+let g:coc_global_extensions = filter(readfile(stdpath('config') . '/coc-extensions.txt'),
+      \ 'v:val !~ "^\\s*\\(#\\|$\\)"')
 
 " UltiSnips por defecto usa <Tab> y le pisa el autocompletado.
 " Los snippets ahora aparecen en el menu de coc (coc-snippets) y se expanden con Enter.
@@ -71,7 +56,7 @@ nnoremap <silent> <space>f :call CocActionAsync('format')<CR>
 lua << LUAEOF
 -- Guias verticales en cada nivel de indentado + la del bloque actual resaltada
 require("blink.indent").setup({
-  blocked = { filetypes = { include_defaults = true, "nerdtree", "dbui", "dbout" } },
+  blocked = { filetypes = { include_defaults = true, "NvimTree", "dbui", "dbout" } },
   static = { char = "│" },
   scope = { char = "│", highlights = { "BlinkIndentBlue", "BlinkIndentViolet", "BlinkIndentOrange" } },
 })
@@ -118,7 +103,8 @@ function! s:OpenSqliteFile(path) abort
   if type(get(g:, 'dbs')) != v:t_dict
     let g:dbs = {}
   endif
-  let g:dbs[l:name] = 'sqlite:' . a:path
+  " En Windows dadbod necesita la ruta con /
+  let g:dbs[l:name] = 'sqlite:' . substitute(a:path, '\\', '/', 'g')
   " El archivo es binario: no lo mostramos, abrimos el panel de la base
   let l:buf = bufnr('%')
   enew

@@ -15,10 +15,27 @@ set expandtab
 set smartindent
 set autoindent
 
-autocmd FileType html command! -buffer OpenInBrowser silent !xdg-open %:p
+autocmd FileType html command! -buffer OpenInBrowser lua vim.ui.open(vim.fn.expand('%:p'))
 autocmd BufRead,BufNewFile *.astro setfiletype astro
 
-" Rutas de los otros archivos
-source ~/.config/nvim/nnoremap.vim
-source ~/.config/nvim/pluggins.vim
-source ~/.config/nvim/pluggins-config.vim
+" Rutas de los otros archivos (stdpath funciona en Linux, macOS y Windows)
+let s:config = stdpath('config')
+execute 'source ' . fnameescape(s:config . '/nnoremap.vim')
+
+" Si falta vim-plug lo descarga solo
+let s:plug_path = stdpath('data') . '/site/autoload/plug.vim'
+if empty(glob(s:plug_path))
+  echo 'Descargando vim-plug...'
+  silent execute '!curl -fsLo ' . shellescape(s:plug_path) . ' --create-dirs '
+        \ . 'https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+  execute 'source ' . fnameescape(s:plug_path)
+endif
+
+execute 'source ' . fnameescape(s:config . '/pluggins.vim')
+
+" Si faltan plugins los instala antes de cargarlos (solo pasa la primera vez)
+if !empty(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
+  PlugInstall --sync
+  if &filetype ==# 'vim-plug' | close | endif
+endif
+execute 'source ' . fnameescape(s:config . '/pluggins-config.vim')

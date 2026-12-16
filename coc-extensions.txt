@@ -1,0 +1,14 @@
+# Extensiones de coc.nvim (una por linea). Se instalan solas.
+coc-rust-analyzer
+@yaegassy/coc-astro
+coc-css
+coc-html
+coc-pyright
+coc-tsserver
+coc-json
+coc-emmet
+coc-snippets
+coc-prettier
+coc-toml
+coc-yaml
+coc-sh

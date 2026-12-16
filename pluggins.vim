@@ -15,16 +15,16 @@ Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'honza/vim-snippets'
 Plug 'rust-lang/rust.vim'
 " Gestor de archivos
-Plug 'preservim/nerdtree'
+Plug 'nvim-tree/nvim-web-devicons'
+Plug 'nvim-tree/nvim-tree.lua'
 " IDE
-Plug 'ryanoasis/vim-devicons'
 Plug 'christoomey/vim-tmux-navigator'
 Plug 'sheerun/vim-polyglot'
 Plug 'norcalli/nvim-colorizer.lua'
 
 Plug 'https://github.com/wolandark/vim-live-server.git'
-Plug 'SirVer/ultisnips'
-Plug 'tiagofumo/vim-nerdtree-syntax-highlight'
+" UltiSnips necesita Python + pynvim: si no estan, no se carga (en vez de tirar error)
+Plug 'SirVer/ultisnips', has('python3') ? {} : {'on': []}
 " Lineas de indentado (guias + bloque actual)
 Plug 'saghen/blink.indent'
 " Git: muestra lineas agregadas/modificadas/borradas

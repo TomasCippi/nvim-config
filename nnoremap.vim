@@ -6,7 +6,7 @@ nnoremap <C-Right> :TmuxNavigateRight<cr>
 nnoremap <C-Left> :TmuxNavigateLeft<cr>
 nnoremap <C-Down> :TmuxNavigateDown<cr>
 nnoremap <C-Up> :TmuxNavigateUp<cr>
-nnoremap <space>a :NERDTreeToggle<CR>
+nnoremap <space>a :NvimTreeToggle<CR>
 
 " Tab / Shift-Tab: moverse por las opciones del autocompletado
 inoremap <silent><expr> <Tab>
